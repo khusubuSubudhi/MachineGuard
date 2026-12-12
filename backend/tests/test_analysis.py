@@ -17,6 +17,10 @@ def test_analyze_saves_prediction_to_database(
         "confidence": 0.91,
         "fault_distribution": {"inner_race": 100.0},
         "total_windows": 3,
+        "top_features": [
+            {"feature": "peak", "importance": 0.0594},
+            {"feature": "variance", "importance": 0.0548},
+        ],
         "anomaly_count": 1,
         "anomaly_rate": 33.33,
         "average_anomaly_score": -0.12,
@@ -50,12 +54,17 @@ def test_analyze_saves_prediction_to_database(
     assert body["analysis_id"] > 0
     assert body["windows_analyzed"] == 3
     assert body["average_confidence"] == 0.91
+    assert body["top_features"] == fake_result["top_features"]
 
     saved = db.get_analysis(body["analysis_id"])
     assert saved is not None
     assert saved["machine_id"] == "MACHINE-001"
     assert saved["predicted_fault"] == "inner_race"
     assert saved["windows_analyzed"] == 3
+    assert saved["top_features"] == fake_result["top_features"]
+
+    history = db.get_history(machine_id="MACHINE-001")
+    assert history[0]["top_features"] == fake_result["top_features"]
 
 
 def test_analyze_preserves_uncertain_prediction(

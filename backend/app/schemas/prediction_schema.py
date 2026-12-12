@@ -24,5 +24,6 @@ class AnalyzeResponse(BaseModel):
     anomaly_rate: float
     mean_anomaly_score: float
     windows_analyzed: int
+    top_features: list[dict[str, str | float]] = Field(default_factory=list)
     maintenance_recommendation: MaintenanceRecommendation
     disclaimer: str

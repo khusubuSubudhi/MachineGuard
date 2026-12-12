@@ -34,6 +34,16 @@ def init_db():
         )
     """)
 
+    columns = {
+        row["name"]
+        for row in connection.execute("PRAGMA table_info(analyses)")
+    }
+
+    if "top_features" not in columns:
+        connection.execute(
+            "ALTER TABLE analyses ADD COLUMN top_features TEXT"
+        )
+
     connection.commit()
     connection.close()
 
@@ -52,9 +62,10 @@ def save_analysis(data: dict):
             anomaly_rate,
             mean_anomaly_score,
             windows_analyzed,
-            maintenance_recommendation
+            maintenance_recommendation,
+            top_features
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         data["machine_id"],
         data["filename"],
@@ -65,7 +76,8 @@ def save_analysis(data: dict):
         data["anomaly_rate"],
         data["mean_anomaly_score"],
         data["windows_analyzed"],
-        json.dumps(data["maintenance_recommendation"])
+        json.dumps(data["maintenance_recommendation"]),
+        json.dumps(data.get("top_features", []))
     ))
 
     connection.commit()
@@ -104,6 +116,10 @@ def get_history(machine_id=None, limit=50):
         item["maintenance_recommendation"] = json.loads(
             item["maintenance_recommendation"]
         )
+        item["top_features"] = (
+            json.loads(item["top_features"])
+            if item.get("top_features") else []
+        )
         results.append(item)
 
 
@@ -131,6 +147,10 @@ def get_analysis(analysis_id: int):
 
     result["maintenance_recommendation"] = json.loads(
         result["maintenance_recommendation"]
+    )
+    result["top_features"] = (
+        json.loads(result["top_features"])
+        if result.get("top_features") else []
     )
 
     return result

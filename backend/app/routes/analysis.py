@@ -54,6 +54,7 @@ def analyze_file(request: AnalyzeRequest):
             "anomaly_rate": result["anomaly_rate"],
             "mean_anomaly_score": result["average_anomaly_score"],
             "windows_analyzed": result["total_windows"],
+            "top_features": result.get("top_features", []),
             "maintenance_recommendation": recommendation,
         }
 
@@ -70,6 +71,7 @@ def analyze_file(request: AnalyzeRequest):
             "anomaly_rate": result["anomaly_rate"],
             "mean_anomaly_score": result["average_anomaly_score"],
             "windows_analyzed": result["total_windows"],
+            "top_features": result.get("top_features", []),
             "maintenance_recommendation": recommendation,
             "disclaimer": result["disclaimer"],
         }

@@ -190,6 +190,7 @@ def aggregate_predictions(window_predictions):
         "anomaly_rate": round(anomaly_rate * 100, 2),
         "average_anomaly_score": average_anomaly_score,
         "maintenance_recommendation": recommendation,
+        "top_features": window_predictions[0].get("top_features", []),
         "window_predictions": window_predictions,
         "disclaimer": (
             "Fault classification is a model output, not a confirmed diagnosis. "

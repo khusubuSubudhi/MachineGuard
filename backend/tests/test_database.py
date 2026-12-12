@@ -20,6 +20,10 @@ def sample_analysis():
         "anomaly_rate": 0.25,
         "mean_anomaly_score": 0.12,
         "windows_analyzed": 20,
+        "top_features": [
+            {"feature": "peak", "importance": 0.0594},
+            {"feature": "variance", "importance": 0.0548},
+        ],
         "maintenance_recommendation": {
             "action": "Inspect bearing",
             "priority": "high"
@@ -43,6 +47,7 @@ def test_get_analysis(test_environment):
     assert record["predicted_fault"] == "inner_race"
     assert record["fault_distribution"]["inner_race"] == 80.0
     assert record["maintenance_recommendation"]["priority"] == "high"
+    assert record["top_features"] == sample_analysis()["top_features"]
 
 
 def test_get_analysis_not_found(test_environment):
@@ -65,6 +70,7 @@ def test_history_filtering(test_environment):
 
     assert len(results) == 1
     assert results[0]["machine_id"] == "TEST_MACHINE_01"
+    assert results[0]["top_features"] == first["top_features"]
 
 
 def test_get_all_history(test_environment):
