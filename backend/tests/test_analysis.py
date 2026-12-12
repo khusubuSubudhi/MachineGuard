@@ -126,3 +126,63 @@ def test_analyze_rejects_path_traversal(client, test_environment):
     )
 
     assert response.status_code == 400
+
+
+def test_analyze_rejects_unsupported_sampling_rate(
+    client, test_environment, monkeypatch
+):
+    filename = "unsupported_rate.csv"
+    file_handler.STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+    (file_handler.STORAGE_DIR / filename).write_text(
+        "time,vibration\n0,0.1\n0.0000226757,0.2\n"
+    )
+
+    def reject_sampling_rate(csv_path):
+        raise ValueError(
+            "Unsupported sampling rate: 44100 Hz. "
+            "Currently supported: 12000 Hz and 48000 Hz."
+        )
+
+    monkeypatch.setattr(analysis, "predict_csv", reject_sampling_rate)
+
+    response = client.post(
+        "/api/analyze",
+        json={
+            "machine_id": "MACHINE-44100",
+            "stored_filename": filename,
+        },
+    )
+
+    assert response.status_code == 422
+    assert "Unsupported sampling rate" in response.json()["detail"]
+    assert db.get_history(machine_id="MACHINE-44100") == []
+
+
+def test_analyze_rejects_short_signal(
+    client, test_environment, monkeypatch
+):
+    filename = "short_signal.csv"
+    file_handler.STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+    (file_handler.STORAGE_DIR / filename).write_text(
+        "time,vibration\n0,0.1\n0.0000833333,0.2\n"
+    )
+
+    def reject_short_signal(csv_path):
+        raise ValueError(
+            "Signal is too short after resampling: 1024 samples at "
+            "12000 Hz. At least 2048 samples are required."
+        )
+
+    monkeypatch.setattr(analysis, "predict_csv", reject_short_signal)
+
+    response = client.post(
+        "/api/analyze",
+        json={
+            "machine_id": "MACHINE-SHORT",
+            "stored_filename": filename,
+        },
+    )
+
+    assert response.status_code == 422
+    assert "Signal is too short" in response.json()["detail"]
+    assert db.get_history(machine_id="MACHINE-SHORT") == []
