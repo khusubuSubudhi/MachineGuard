@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 
-from app.routes import upload, history
+from app.routes import upload, history, analysis
 from app.database.db import init_db
 
 
@@ -17,6 +17,7 @@ init_db()
 # Register API routes
 app.include_router(upload.router)
 app.include_router(history.router)
+app.include_router(analysis.router)
 
 
 @app.get("/")

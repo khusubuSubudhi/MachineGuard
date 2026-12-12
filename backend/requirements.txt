@@ -21,3 +21,10 @@ starlette==1.10.0
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 uvicorn==0.56.0
+
+# ML inference runtime dependencies
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0

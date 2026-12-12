@@ -1,29 +1,28 @@
-
 from pydantic import BaseModel, Field
-from typing import Optional
 
 
 class AnalyzeRequest(BaseModel):
-    machine_id: str
-    stored_filename: str
-    sampling_rate: Optional[float] = Field(
-        default=None,
-        gt=0
-    )
+    machine_id: str = Field(min_length=1, max_length=100)
+    stored_filename: str = Field(min_length=1, max_length=255)
 
 
 class MaintenanceRecommendation(BaseModel):
-    priority: str
-    actions: list[str]
+    fault_type: str | None = None
+    severity: str
+    action: str
+    checks: list[str]
 
 
 class AnalyzeResponse(BaseModel):
+    analysis_id: int
     machine_id: str
+    filename: str
     status: str
     predicted_fault: str
     fault_distribution: dict[str, float]
-    average_confidence: float
+    average_confidence: float | None = None
     anomaly_rate: float
     mean_anomaly_score: float
     windows_analyzed: int
     maintenance_recommendation: MaintenanceRecommendation
+    disclaimer: str
