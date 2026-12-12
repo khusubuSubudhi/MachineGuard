@@ -1,0 +1,70 @@
+{
+  "predicted_fault": "inner_race",
+  "confidence": 1.0,
+  "fault_distribution": {
+    "inner_race": 100.0
+  },
+  "total_windows": 1,
+  "anomaly_count": 1,
+  "anomaly_rate": 100.0,
+  "average_anomaly_score": 0.151033,
+  "maintenance_recommendation": {
+    "fault_type": "inner_race",
+    "severity": "High",
+    "action": "Inspect the bearing inner race and plan maintenance.",
+    "checks": [
+      "Inspect the inner race for wear or surface damage.",
+      "Check lubrication condition.",
+      "Verify shaft alignment and bearing fit.",
+      "Schedule a detailed bearing inspection."
+    ]
+  },
+  "window_predictions": [
+    {
+      "predicted_fault": "inner_race",
+      "confidence": 1.0,
+      "anomaly_status": "anomaly",
+      "anomaly_score": 0.151033,
+      "top_features": [
+        {
+          "feature": "peak",
+          "importance": 0.059418915571687124
+        },
+        {
+          "feature": "variance",
+          "importance": 0.05478936374643037
+        },
+        {
+          "feature": "std",
+          "importance": 0.05295485113989761
+        },
+        {
+          "feature": "peak_to_peak",
+          "importance": 0.049043613811958486
+        },
+        {
+          "feature": "kurtosis",
+          "importance": 0.04690566658513334
+        }
+      ],
+      "maintenance_recommendation": {
+        "fault_type": "inner_race",
+        "severity": "High",
+        "action": "Inspect the bearing inner race and plan maintenance.",
+        "checks": [
+          "Inspect the inner race for wear or surface damage.",
+          "Check lubrication condition.",
+          "Verify shaft alignment and bearing fit.",
+          "Schedule a detailed bearing inspection."
+        ]
+      },
+      "disclaimer": "Model confidence is not a calibrated failure probability. Anomaly score is not a probability. Predictions require engineering verification.",
+      "window_number": 1
+    }
+  ],
+  "disclaimer": "Fault classification is a model output, not a confirmed diagnosis. The classifier confidence score is uncalibrated and is not a failure probability. Isolation Forest output is experimental and should not be used alone to trigger maintenance.",
+  "original_sampling_rate": 12000,
+  "model_sampling_rate": 12000,
+  "window_size": 2048,
+  "overlap": 0.5
+}
