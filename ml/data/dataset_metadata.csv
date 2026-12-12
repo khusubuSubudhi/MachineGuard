@@ -1,0 +1,17 @@
+filename,fault_type,fault_diameter_in,motor_load_hp,rpm,sampling_rate_hz,channel,signal_variable,fault_position
+97.mat,normal,0.0,0,1796.0,48000,DE,X097_DE_time,
+98.mat,normal,0.0,1,,48000,DE,X098_DE_time,
+99.mat,normal,0.0,2,,48000,DE,X099_DE_time,
+100.mat,normal,0.0,3,1725.0,48000,DE,X100_DE_time,
+105.mat,inner_race,0.007,0,1797.0,12000,DE,X105_DE_time,
+106.mat,inner_race,0.007,1,1772.0,12000,DE,X106_DE_time,
+107.mat,inner_race,0.007,2,1748.0,12000,DE,X107_DE_time,
+108.mat,inner_race,0.007,3,1721.0,12000,DE,X108_DE_time,
+118.mat,ball,0.007,0,1796.0,12000,DE,X118_DE_time,
+119.mat,ball,0.007,1,1772.0,12000,DE,X119_DE_time,
+120.mat,ball,0.007,2,1748.0,12000,DE,X120_DE_time,
+121.mat,ball,0.007,3,1722.0,12000,DE,X121_DE_time,
+130.mat,outer_race,0.007,0,1796.0,12000,DE,X130_DE_time,@6
+131.mat,outer_race,0.007,1,1773.0,12000,DE,X131_DE_time,@6
+132.mat,outer_race,0.007,2,1750.0,12000,DE,X132_DE_time,@6
+133.mat,outer_race,0.007,3,1725.0,12000,DE,X133_DE_time,@6
