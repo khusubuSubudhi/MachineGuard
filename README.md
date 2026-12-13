@@ -1,72 +1,84 @@
 # MachinaGuard
 
-MachinaGuard is a **vibration-signal fault-classification prototype**. It uses
-bearing recordings from the CWRU Bearing Data Center to classify four known
-conditions: **normal, inner-race fault, ball fault, and outer-race fault**.
+MachinaGuard is a **vibration-signal fault-classification prototype**. It uses bearing
+recordings from the Case Western Reserve University (CWRU) Bearing Data Center to classify
+four known conditions: **normal, inner-race fault, ball fault and outer-race fault**.
 
 ## Scope
 
-- Classifies windows of a vibration signal into one of four known CWRU conditions.
+- Classifies 2,048-sample windows of a vibration signal into one of the four CWRU conditions
+  with a Random Forest, and combines the windows into one result per uploaded file.
 - Includes a supplementary, **experimental** anomaly detector (Isolation Forest).
-- Provides a CSV upload workflow with analysis results and history.
+- Provides a web workflow: upload a CSV, view the analysis, browse saved history.
 
 ## What this project is not
 
 - Not a remaining-useful-life (RUL) predictor.
-- Not a production-validated alarm or early-failure detection system.
-- Not validated on physical hardware or on machines other than the CWRU test rig.
+- Not a production-validated alarm or an early-failure detection system.
+- Not validated on physical hardware, or on any machine other than the CWRU test rig.
 - Confidence values and anomaly scores are **not probabilities of failure**.
 
-See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for details.
+Details are in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
 | [docs/METHODOLOGY.md](docs/METHODOLOGY.md) | Dataset, preprocessing, features, models, evaluation |
-| [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Caveats and unsupported claims |
-| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | CSV input requirements and output fields |
+| [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Caveats and claims the project does not support |
+| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | CSV input requirements, endpoints, output fields |
 
 ## Repository layout
 
-<!-- VERIFY against `git ls-files` on the merged/main branch. -->
-- `frontend/`: React + TypeScript UI (upload, results, history)
-- `backend/`: FastAPI service that calls the ML code and stores history in SQLite
-- `ml/`: preprocessing, features, models, inference, metadata
+- `ml/`: preprocessing, feature extraction, models, evaluation scripts, CSV inference (`ml/src/`),
+  curated dataset metadata (`ml/data/dataset_metadata.csv`), trained models (`ml/models/`)
+- `backend/`: FastAPI service (`backend/app/`) that calls `ml.src.csv_inference.predict_csv`
+  and stores results in SQLite; tests in `backend/tests/`
+- `frontend/`: React + TypeScript + Vite user interface
 - `docs/`: project documentation
 
-## Setup and usage
+Note: until the `ml-development`, `backend-development` and `frontend-development` branches
+are merged, these parts live on separate branches.
 
-<!-- VERIFY: replace each block with the exact commands confirmed in facts.txt / by running them. -->
+## Running the application locally
 
-**Backend**
+Start the backend (port 8000), from the `backend/` directory:
+
 ```bash
-# VERIFY
+cd backend
+pip install -r requirements.txt
+python -m uvicorn app.main:app --port 8000
 ```
 
-**Frontend**
+Start the frontend in a second terminal. Vite proxies `/api` requests to `127.0.0.1:8000`:
+
 ```bash
-# VERIFY
+cd frontend
+npm install
+npm run dev
 ```
 
-**Tests**
+Open the URL that Vite prints. Backend tests, from `backend/`:
+
 ```bash
-# VERIFY (Person 2 reports 32 backend tests; confirm the command and the count)
+python -m pytest
 ```
+
+The trained models (`ml/models/*.joblib`) and the global feature-ranking file
+(`ml/results/shap_feature_importance.csv`) are tracked in Git, so the application runs without
+downloading data or retraining. Use the package versions pinned in `backend/requirements.txt`,
+because the model files are scikit-learn pickles.
 
 ## Data
 
-Raw CWRU `.mat` recordings, processed `.npz` windows and generated results are
-**not stored in Git**. Download the recordings listed in
+Raw CWRU `.mat` recordings, processed `.npz` windows and generated results are **not stored in
+Git**. To rebuild the models, download the 16 recordings listed in
 [docs/METHODOLOGY.md](docs/METHODOLOGY.md) from the
-[CWRU Bearing Data Center](https://engineering.case.edu/bearingdatacenter)
-and place them where the ML code expects them. <!-- VERIFY expected path -->
+[CWRU Bearing Data Center](https://engineering.case.edu/bearingdatacenter) and place them in
+`ml/data/raw/`, using the file names in `ml/data/dataset_metadata.csv`. The pipeline commands are in
+section 7 of the methodology document. Retraining overwrites the tracked model files.
 
-## Branch status
+## Data source
 
-<!-- Update after the team merges. Do not cite commit hashes that have not been confirmed. -->
-
-## Data source and license
-
-CWRU bearing data: Case Western Reserve University Bearing Data Center. Cite
-the source when using the data. License: see [LICENSE](LICENSE) if present.
+CWRU Bearing Data Center, Case Western Reserve University. Cite the source when using the data.
+The project license is in [LICENSE](LICENSE).
