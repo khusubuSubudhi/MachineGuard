@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MachinaGuard local datasets and generated outputs
+/ml/data/raw/
+/ml/data/processed/
+/ml/results/
+/ml/data/dataset_metadata.csv.bak
+/ml/data/dataset_metadata.before_*.csv
+
+# MachinaGuard backend runtime files
+backend/machinaguard.db
+backend/machinaguard.db-journal
+backend/storage/uploads/*.csv
